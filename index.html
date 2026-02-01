@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول الامتحانات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .main-content {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            
+            .full-width {
+                grid-column: 1 / -1;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2 i {
+            color: #3498db;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        @media (min-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .exam-item {
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .exam-item:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .exam-name {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.3rem;
+        }
+        
+        .exam-date {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .exam-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .exam-details div {
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .required-score {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            border: 2px solid #fd79a8;
+        }
+        
+        .required-score strong {
+            color: #d63031;
+            font-size: 1.4rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .edit-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .delete-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+        
+        .next-exam {
+            border-color: #2ecc71;
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(39, 174, 96, 0.1));
+        }
+        
+        .next-exam .exam-date {
+            background: #2ecc71;
+        }
+        
+        .time-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+        
+        .practical-badge {
+            display: inline-block;
+            background: #9b59b6;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-alt"></i> برنامج جدول الامتحانات</h1>
+            <p class="subtitle">أضف موادك واعرف شو بدك في الامتحان النظري</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="card">
+                <h2><i class="fas fa-plus-circle"></i> إضافة / تعديل مادة</h2>
+                <form id="examForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-book"></i> اسم المادة</label>
+                        <input type="text" id="subjectName" required placeholder="مثال: خوارزميات 2">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-day"></i> تاريخ الامتحان</label>
+                            <input type="date" id="examDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> وقت الامتحان</label>
+                            <input type="time" id="examTime" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-week"></i> اليوم</label>
+                            <select id="examDay" required>
+                                <option value="">اختر اليوم</option>
+                                <option>الأحد</option>
+                                <option>الإثنين</option>
+                                <option>الثلاثاء</option>
+                                <option>الأربعاء</option>
+                                <option>الخميس</option>
+                                <option>الجمعة</option>
+                                <option>السبت</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-graduation-cap"></i> علامة العملي (من 30)</label>
+                            <input type="number" id="practicalMark" min="0" max="60" placeholder="0 - 60">
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="fas fa-plus"></i> إضافة المادة
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                            <i class="fas fa-eraser"></i> مسح النموذج
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-list"></i> المواد المضافة</h2>
+                <div id="examsList">
+                    <!-- المواد تضاف هنا -->
+                </div>
+            </div>
+            
+            <div class="card full-width">
+                <h2><i class="fas fa-cogs"></i> أدوات التحكم</h2>
+                <div class="controls">
+                    <button class="btn btn-success" onclick="exportToExcel()">
+                        <i class="fas fa-file-excel"></i> تصدير إلى Excel
+                    </button>
+                    <button class="btn btn-warning" onclick="importData()">
+                        <i class="fas fa-file-import"></i> استيراد البيانات
+                    </button>
+                    <button class="btn btn-danger" onclick="clearAll()">
+                        <i class="fas fa-trash-alt"></i> مسح جميع المواد
+                    </button>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <h3 style="color: #2c3e50; margin-bottom: 10px;"><i class="fas fa-info-circle"></i> معلومات</h3>
+                    <p style="color: #666; line-height: 1.6;">
+                        <strong>كيفية حساب العلامة:</strong><br>
+                        1. علامة النجاح هي 60 من 100<br>
+                        2. أدخل علامة العملي (من 30)<br>
+                        3. البرنامج يحسب لك: 60 - علامة العملي = المطلوب في النظري<br>
+                        4. مثال: إذا كانت علامة العملي = 20، فأنت تحتاج 40 في النظري
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // بيانات المواد
+        let exams = JSON.parse(localStorage.getItem('exams')) || [];
+        let editIndex = -1;
+        
+        // تحديث القائمة
+        function updateList() {
+            const container = document.getElementById('examsList');
+            
+            if (exams.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-plus"></i>
+                        <h3>لا توجد مواد مضافة</h3>
+                        <p>استخدم النموذج لإضافة مواد جديدة</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // ترتيب حسب التاريخ والوقت
+            exams.sort((a, b) => {
+                const dateA = new Date(a.date + 'T' + a.time);
+                const dateB = new Date(b.date + 'T' + b.time);
+                return dateA - dateB;
+            });
+            
+            const now = new Date();
+            let nextExamFound = false;
+            let html = '';
+            
+            exams.forEach((exam, index) => {
+                const examDateTime = new Date(exam.date + 'T' + exam.time);
+                const diffTime = examDateTime - now;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                // حساب المطلوب في النظري (عملية حسابية بسيطة)
+                const practical = parseFloat(exam.practicalMark) || 0;
+                const requiredInTheory = 60 - practical;
+                
+                // تنسيق التاريخ العربي
+                const date = new Date(exam.date);
+                const arabicDate = date.toLocaleDateString('ar-SA', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                // تحويل الوقت إلى صيغة 12 ساعة
+                const time = exam.time;
+                const [hours, minutes] = time.split(':');
+                const hour12 = hours % 12 || 12;
+                const ampm = hours >= 12 ? 'م' : 'ص';
+                const formattedTime = `${hour12}:${minutes} ${ampm}`;
+                
+                // التحقق إذا كان هذا الامتحان التالي
+                const isNextExam = !nextExamFound && diffTime > 0;
+                if (isNextExam) nextExamFound = true;
+                
+                html += `
+                    <div class="exam-item ${isNextExam ? 'next-exam' : ''}">
+                        <div class="exam-header">
+                            <div class="exam-name">${exam.name}</div>
+                            <div class="exam-date">${exam.day}</div>
+                        </div>
+                        
+                        <div class="exam-details">
+                            <div>
+                                <strong><i class="fas fa-calendar"></i> التاريخ:</strong><br>
+                                ${arabicDate}
+                            </div>
+                            <div>
+                                <strong><i class="fas fa-clock"></i> الوقت:</strong><br>
+                                <span class="time-badge">${formattedTime}</span>
+                            </div>
+                            <div>
+                                <strong><i class="fas fa-hourglass-half"></i> الوقت المتبقي:</strong><br>
+                                ${diffDays > 0 ? diffDays + ' يوم' : 'اليوم'}
+                            </div>
+                            <div>
+                                <strong><i class="fas fa-graduation-cap"></i> علامة العملي:</strong><br>
+                                <span class="practical-badge">${practical}/30</span>
+                            </div>
+                        </div>
+                        
+                        <div class="required-score">
+                            <i class="fas fa-calculator"></i>
+                            <strong>بدك في النظري: ${requiredInTheory}علامة   </strong><br>
+                            <small>(60 - ${practical} = ${requiredInTheory})</small>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn edit-btn" onclick="editExam(${index})">
+                                <i class="fas fa-edit"></i> تعديل
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteExam(${index})">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // إضافة مادة جديدة
+        document.getElementById('examForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const exam = {
+                name: document.getElementById('subjectName').value,
+                date: document.getElementById('examDate').value,
+                time: document.getElementById('examTime').value,
+                day: document.getElementById('examDay').value,
+                practicalMark: document.getElementById('practicalMark').value || 0
+            };
+            
+            if (editIndex === -1) {
+                exams.push(exam);
+                alert('✅ تم إضافة المادة بنجاح!');
+            } else {
+                exams[editIndex] = exam;
+                editIndex = -1;
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-plus"></i> إضافة المادة';
+                alert('✅ تم تعديل المادة بنجاح!');
+            }
+            
+            // حفظ في localStorage
+            localStorage.setItem('exams', JSON.stringify(exams));
+            
+            // تحديث القائمة
+            updateList();
+            
+            // إعادة تعيين النموذج
+            this.reset();
+            const now = new Date();
+            document.getElementById('examDate').valueAsDate = now;
+            document.getElementById('examTime').value = '09:00';
+        });
+        
+        // تعديل مادة
+        function editExam(index) {
+            const exam = exams[index];
+            
+            document.getElementById('subjectName').value = exam.name;
+            document.getElementById('examDate').value = exam.date;
+            document.getElementById('examTime').value = exam.time;
+            document.getElementById('examDay').value = exam.day;
+            document.getElementById('practicalMark').value = exam.practicalMark;
+            
+            editIndex = index;
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> حفظ التعديلات';
+            
+            // التمرير للنموذج
+            document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // حذف مادة
+        function deleteExam(index) {
+            if (confirm(`هل تريد حذف مادة "${exams[index].name}"؟`)) {
+                exams.splice(index, 1);
+                localStorage.setItem('exams', JSON.stringify(exams));
+                updateList();
+                alert('🗑️ تم حذف المادة بنجاح!');
+            }
+        }
+        
+        // مسح النموذج
+        function clearForm() {
+            document.getElementById('examForm').reset();
+            const now = new Date();
+            document.getElementById('examDate').valueAsDate = now;
+            document.getElementById('examTime').value = '09:00';
+            editIndex = -1;
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-plus"></i> إضافة المادة';
+        }
+        
+        // مسح جميع المواد
+        function clearAll() {
+            if (exams.length === 0) {
+                alert('⚠️ لا توجد مواد لحذفها!');
+                return;
+            }
+            
+            if (confirm('⚠️ هل أنت متأكد من حذف جميع المواد؟\nهذا الإجراء لا يمكن التراجع عنه.')) {
+                exams = [];
+                localStorage.removeItem('exams');
+                updateList();
+                alert('✅ تم حذف جميع المواد بنجاح!');
+            }
+        }
+        
+        // تصدير إلى Excel (منسق)
+        function exportToExcel() {
+            if (exams.length === 0) {
+                alert('⚠️ لا توجد مواد لتصديرها!');
+                return;
+            }
+            
+            // ترتيب المواد حسب التاريخ
+            const sortedExams = [...exams].sort((a, b) => {
+                const dateA = new Date(a.date + 'T' + a.time);
+                const dateB = new Date(b.date + 'T' + b.time);
+                return dateA - dateB;
+            });
+            
+            // إنشاء محتوى HTML لجدول منسق
+            let htmlContent = `
+                <!DOCTYPE html>
+                <html dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>جدول الامتحانات</title>
+                    <style>
+                        body {
+                            font-family: Arial, sans-serif;
+                            margin: 20px;
+                            background: #f8f9fa;
+                        }
+                        .header {
+                            text-align: center;
+                            margin-bottom: 30px;
+                            padding: 20px;
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            color: white;
+                            border-radius: 10px;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                            background: white;
+                            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                            border-radius: 10px;
+                            overflow: hidden;
+                        }
+                        th {
+                            background: #2c3e50;
+                            color: white;
+                            padding: 15px;
+                            text-align: center;
+                            font-size: 16px;
+                        }
+                        td {
+                            padding: 12px 15px;
+                            text-align: center;
+                            border-bottom: 1px solid #ddd;
+                        }
+                        tr:nth-child(even) {
+                            background: #f8f9fa;
+                        }
+                        tr:hover {
+                            background: #e3f2fd;
+                        }
+                        .important {
+                            color: #e74c3c;
+                            font-weight: bold;
+                            background: #ffeaa7;
+                            padding: 5px 10px;
+                            border-radius: 5px;
+                        }
+                        .info-box {
+                            background: #d4edda;
+                            border: 1px solid #c3e6cb;
+                            padding: 15px;
+                            border-radius: 5px;
+                            margin: 20px 0;
+                        }
+                        .footer {
+                            text-align: center;
+                            margin-top: 30px;
+                            color: #666;
+                            font-size: 14px;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>📅 جدول الامتحانات</h1>
+                        <p>تم التصدير في ${new Date().toLocaleDateString('ar-SA')}</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3>📝 معلومات هامة:</h3>
+                        <p>• علامة النجاح هي 60 من 100</p>
+                        <p>• المطلوب في النظري = 60 - علامة العملي</p>
+                        <p>• مثال: إذا كانت علامة العملي = 20، فتحتاج 40 في النظري</p>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم المادة</th>
+                                <th>اليوم</th>
+                                <th>التاريخ</th>
+                                <th>الوقت</th>
+                                <th>علامة العملي</th>
+                                <th>المطلوب في النظري</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            // إضافة الصفوف
+            sortedExams.forEach((exam, index) => {
+                const practical = parseFloat(exam.practicalMark) || 0;
+                const requiredInTheory = 60 - practical;
+                const date = new Date(exam.date);
+                const arabicDate = date.toLocaleDateString('ar-SA');
+                
+                // تحويل الوقت
+                const [hours, minutes] = exam.time.split(':');
+                const hour12 = hours % 12 || 12;
+                const ampm = hours >= 12 ? 'مساءً' : 'صباحاً';
+                const formattedTime = `${hour12}:${minutes} ${ampm}`;
+                
+                htmlContent += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><strong>${exam.name}</strong></td>
+                        <td>${exam.day}</td>
+                        <td>${arabicDate}</td>
+                        <td>${formattedTime}</td>
+                        <td>${practical}/60</td>
+                        <td class="important">${requiredInTheory}  </td>
+                    </tr>
+                `;
+            });
+            
+            // إضافة المجموع
+            const totalPractical = sortedExams.reduce((sum, exam) => sum + (parseFloat(exam.practicalMark) || 0), 0);
+            const totalRequired = sortedExams.reduce((sum, exam) => sum + (60 - (parseFloat(exam.practicalMark) || 0)), 0);
+            
+            htmlContent += `
+                        </tbody>
+                    </table>
+                    
+                    <div style="margin-top: 20px; background: #fff3cd; padding: 15px; border-radius: 5px; border: 1px solid #ffeaa7;">
+                        <h3>📊 ملخص عام:</h3>
+                        <p>• عدد المواد: ${sortedExams.length}</p>
+                        <p>• مجموع علامات العملي: ${totalPractical}</p>
+                        <p>• المجموع المطلوب في النظري: ${totalRequired}</p>
+                    </div>
+                    
+                    <div class="footer">
+                        <p>تم إنشاء هذا الجدول بواسطة برنامج جدول الامتحانات</p>
+                        <p>${new Date().toLocaleDateString('ar-SA', { 
+                            weekday: 'long', 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })}</p>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            // إنشاء ملف HTML لفتحه في Excel
+            const blob = new Blob(['\ufeff' + htmlContent], { type: 'text/html;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `جدول_الامتحانات_${new Date().toISOString().split('T')[0]}.html`;
+            link.click();
+            
+            alert('✅ تم تصدير جدول الامتحانات بنجاح!\nالملف سيفتح في Excel أو أي برنامج جداول');
+        }
+        
+        // استيراد البيانات
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(event) {
+                    try {
+                        const importedExams = JSON.parse(event.target.result);
+                        
+                        if (!Array.isArray(importedExams)) {
+                            throw new Error('تنسيق الملف غير صحيح');
+                        }
+                        
+                        // التحقق من صحة البيانات
+                        const isValid = importedExams.every(exam => 
+                            exam.name && exam.date && exam.time && exam.day
+                        );
+                        
+                        if (!isValid) {
+                            throw new Error('البيانات في الملف غير صحيحة');
+                        }
+                        
+                        exams = importedExams;
+                        localStorage.setItem('exams', JSON.stringify(exams));
+                        updateList();
+                        alert('✅ تم استيراد البيانات بنجاح!');
+                    } catch (error) {
+                        alert('❌ خطأ في استيراد الملف: ' + error.message);
+                    }
+                };
+                
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+        
+        // التهيئة الأولية
+        window.onload = function() {
+            const now = new Date();
+            document.getElementById('examDate').valueAsDate = now;
+            document.getElementById('examTime').value = '09:00';
+            updateList();
+            
+            // تحديث التوقيت كل دقيقة
+            setInterval(updateList, 60000);
+        };
+    </script>
+</body>
+</html>
